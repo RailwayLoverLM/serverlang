@@ -3,7 +3,6 @@
 build/
 out/
 run/
-!gradle/wrapper/gradle-wrapper.jar
 
 # IDE
 .idea/
@@ -19,7 +18,7 @@ run/
 .DS_Store
 Thumbs.db
 
-# Local runtime files
-logs/
-config/
-crash-reports/
+# Local runtime files of a dev server (root of the working directory only)
+/config/
+/logs/
+/crash-reports/
