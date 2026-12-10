@@ -6,6 +6,12 @@ Server-side console localization for Minecraft **1.20.1 (Fabric)**.
 
 Tell the server console to speak Chinese — or any other language — with one command. Vanilla command feedback, argument errors and the bundled console messages are printed in the selected language; anything without a translation keeps its original English text. Other mods can plug their own keys in through a small public API.
 
+## Documentation
+
+| Document | What it covers | When to read it |
+| --- | --- | --- |
+| [docs/STATUS.md](docs/STATUS.md) | Every chain split into artifact → transport → consumer, with a status per link and the list of things only a real client can verify | Before a test session, after changing a feature, or when you need to know how far a chain actually got |
+
 ## What it does
 
 - Captures everything routed through the server command output chain (`MinecraftServer#sendMessage(Text)`), which is where `/help`, `/tp`, `/give`, `/execute`, argument errors and command errors all end up.
@@ -122,6 +128,11 @@ Requires JDK 17. GitHub Actions builds every push ([build.yml](.github/workflows
 Code is MIT licensed. The bundled language files derive from Minecraft's official translations and are included for interoperability with the game they belong to; they are not covered by the MIT grant. See [NOTICE.md](NOTICE.md).
 
 ## Changelog
+
+### Unreleased
+
+- Added `docs/STATUS.md`: per-chain status (artifact → transport → consumer) with evidence for each link, the client-only test checklist in P0/P1/P2, and an empty test record table.
+- README gained a documentation index table; every future feature change has to update both the changelog and the status columns in `docs/STATUS.md`.
 
 ### 0.1.0 — first release
 
