@@ -6,10 +6,6 @@ on:
   pull_request:
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +23,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v3
 
       - name: Build
-        run: ./gradlew build --stacktrace 2>&1 | tee build.log
+        run: ./gradlew build --stacktrace
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
@@ -35,20 +31,3 @@ jobs:
           name: serverlang
           path: build/libs/*.jar
           if-no-files-found: error
-
-      # TEMPORARY diagnostics: surface the failure text where it can be read without logs access.
-      - name: Report failure
-        if: failure()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          {
-            echo "Build failed on commit ${{ github.sha }}."
-            echo ''
-            echo '```'
-            grep -n -E "error:|What went wrong|Caused by:|> " build.log 2>/dev/null | head -n 40 || true
-            echo '--- tail ---'
-            tail -n 40 build.log 2>/dev/null || echo 'no build.log'
-            echo '```'
-          } > /tmp/body.md
-          gh issue create --title "CI failure log" --body-file /tmp/body.md || true

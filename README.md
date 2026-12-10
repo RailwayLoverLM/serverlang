@@ -102,7 +102,7 @@ Mods that print through their own logger can still opt in by calling `ServerLang
 
 | Minecraft | Status |
 | --- | --- |
-| 1.20.1 | Primary target, built and tested |
+| 1.20.1 | Primary target, built by CI on every push |
 | 1.20.2 – 1.20.6 | Same source tree expected to compile, needs a rebuild against the matching mappings |
 | 1.21+ | Not supported; the text component API was refactored, a separate branch is needed |
 
