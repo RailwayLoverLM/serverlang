@@ -17,7 +17,7 @@
 - 接管服务端命令输出链路（`MinecraftServer#sendMessage(Text)`）。`/help`、`/tp`、`/give`、`/execute`、参数错误、命令错误全部经过这里。
 - 可翻译组件按「**API 注册 → `config/serverlang/lang/*.json` → 内置语言文件**」三层查表，再退到回退语言，最后保留原文。
 - 日志行格式完全不变：同一个 logger、同样的前缀，只换文本。
-- 内置 `en_us`、`zh_cn`、`zh_tw`，每种 **573 条原版命令键**（`commands.*`、`argument.*`、`parsing.*`、`chat.type.*`），基本等于 1.20.1 原版命令反馈的全集。
+- 内置 `en_us`、`zh_cn`、`zh_tw`，每种 **580 条原版命令键**（`commands.*`、`command.*`、`argument.*`、`parsing.*`、`chat.type.*`），基本等于 1.20.1 原版命令反馈的全集。
 
 ## 它做不到什么
 
@@ -47,7 +47,7 @@
 
 ```
 > /serverlang set zh_cn
-控制台语言已切换为 zh_cn（579 条）。
+控制台语言已切换为 zh_cn（586 条）。
 > /give Steve minecraft:diamond 3
 已将3个钻石给予Steve
 > /tp Notch 0 100 0
@@ -131,6 +131,8 @@ ServerLangApi.languages();                                  // 所有可选语�
 
 ### 未发布
 
+- 补齐 `command.*` 这 7 个键（`command.unknown.command`、`command.context.here`、`command.unknown.argument` 等）到三个语言文件：此前 `/tp`、`/gamerule foo` 这类语法错误会在控制台打印裸 key。内置键数现为每种语言 580 条原版键。
+- 做了一次专用服务端实跑（Fabric Loader 0.15.11、Minecraft 1.20.1、fabric-api 0.92.2）：命令反馈、参数错误、`list`、`gamerule`、外部语言文件、坏文件兜底和 `translateVanillaCommandFeedback` 开关都对着真实控制台输出核过。
 - 新增 `docs/STATUS.md`：按链路列出状态（产物 → 传输/服务 → 消费端）与每环证据，附 P0/P1/P2 实机测试清单和空的实测记录表。
 - README 增加文档索引表；此后每次功能改动除了更新记录，`docs/STATUS.md` 的状态列也要一起改。
 

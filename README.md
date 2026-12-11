@@ -17,7 +17,7 @@ Tell the server console to speak Chinese — or any other language — with one 
 - Captures everything routed through the server command output chain (`MinecraftServer#sendMessage(Text)`), which is where `/help`, `/tp`, `/give`, `/execute`, argument errors and command errors all end up.
 - Renders translatable components with a translation table layered as **API registrations → `config/serverlang/lang/*.json` → bundled language files**, then the fallback language, then the original text.
 - Keeps the log line format untouched: the same logger and the same layout, only the text changes.
-- Ships `en_us`, `zh_cn` and `zh_tw` with **573 vanilla command keys** (`commands.*`, `argument.*`, `parsing.*`, `chat.type.*`), i.e. effectively the complete vanilla command feedback set for 1.20.1.
+- Ships `en_us`, `zh_cn` and `zh_tw` with **580 vanilla command keys** (`commands.*`, `command.*`, `argument.*`, `parsing.*`, `chat.type.*`), i.e. effectively the complete vanilla command feedback set for 1.20.1.
 
 ## What it does not do
 
@@ -47,7 +47,7 @@ Example session:
 
 ```
 > /serverlang set zh_cn
-控制台语言已切换为 zh_cn（579 条）。
+控制台语言已切换为 zh_cn（586 条）。
 > /give Steve minecraft:diamond 3
 已将3个钻石给予Steve
 > /tp Notch 0 100 0
@@ -131,6 +131,8 @@ Code is MIT licensed. The bundled language files derive from Minecraft's officia
 
 ### Unreleased
 
+- Added the seven `command.*` keys (`command.unknown.command`, `command.context.here`, `command.unknown.argument`, …) to all three language files: syntax errors such as `/tp` or `/gamerule foo` used to print the raw key on the console. The bundled set is now 580 vanilla keys per language.
+- Ran a dedicated-server smoke test (Fabric Loader 0.15.11, Minecraft 1.20.1, fabric-api 0.92.2): command feedback, argument errors, `list`, `gamerule`, the external language file, the broken-file fallback and the `translateVanillaCommandFeedback` switch were all checked against real console output.
 - Added `docs/STATUS.md`: per-chain status (artifact → transport → consumer) with evidence for each link, the client-only test checklist in P0/P1/P2, and an empty test record table.
 - README gained a documentation index table; every future feature change has to update both the changelog and the status columns in `docs/STATUS.md`.
 
