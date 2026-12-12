@@ -1,9 +1,11 @@
+# 触发：推送到 main + 手动。维护者不使用 PR，pull_request 触发已移除；
+# 也不再对所有分支 push 都跑，避免中间提交刷失败邮件。
+
 name: build
 
 on:
   push:
-    branches: ['**']
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 jobs:
